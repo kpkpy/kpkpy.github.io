@@ -478,25 +478,25 @@ button::-moz-focus-inner {
   font-family: Chinese;
   font-style: normal;
   font-weight: normal;
-  src: url("fonts/HYShuSongErS.ttf");
+  src: url("fonts/HYShuSongErS.woff2") format("woff2"), url("fonts/HYShuSongErS.ttf") format("truetype");
 }
 @font-face {
   font-family: Chinese;
   font-style: normal;
   font-weight: bold;
-  src: url("fonts/FZHTJW.ttf");
+  src: url("fonts/FZHTJW.woff2") format("woff2"), url("fonts/FZHTJW.ttf") format("truetype");
 }
 @font-face {
   font-family: Chinese;
   font-style: italic;
   font-weight: normal;
-  src: url("fonts/FZKTJW.ttf");
+  src: url("fonts/FZKTJW.woff2") format("woff2"), url("fonts/FZKTJW.ttf") format("truetype");
 }
 @font-face {
   font-family: ChineseMono;
   font-style: normal;
   font-weight: normal;
-  src: url("fonts/HYFangSongJ.ttf");
+  src: url("fonts/HYFangSongJ.woff2") format("woff2"), url("fonts/HYFangSongJ.ttf") format("truetype");
 }
 @font-face {
   font-family: biaodian;
