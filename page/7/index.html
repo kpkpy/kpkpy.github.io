@@ -64,6 +64,70 @@
       <div id="content" class="outer">
         <section id="main">
   
+    <article id="post-notes/C++ 面经以及答案" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="../../2024/09/03/notes/C++%20%E9%9D%A2%E7%BB%8F%E4%BB%A5%E5%8F%8A%E7%AD%94%E6%A1%88/" class="article-date">
+  <time class="dt-published" datetime="2024-09-03T00:00:00.000Z" itemprop="datePublished">2024-09-03</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/notes/">notes</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="../../2024/09/03/notes/C++%20%E9%9D%A2%E7%BB%8F%E4%BB%A5%E5%8F%8A%E7%AD%94%E6%A1%88/">C++ 面经以及答案</a>
+    </h1>
+  
+
+      </header>
+    
+    
+    <div class="e-content article-entry article-type-post" itemprop="articleBody">
+      
+        <h1 id="第一部分、-c-基础"><a href="#第一部分、-c-基础" class="headerlink" title="第一部分、 c++ 基础"></a>第一部分、 c++ 基础</h1><h2 id="1、C和C-的区别"><a href="#1、C和C-的区别" class="headerlink" title="1、C和C++的区别"></a>1、C和C++的区别</h2><ol>
+<li>C是面向过程的语言，是一个结构化的语言，考虑如何通过一个过程对输入进行处理得到输出；C++是面向对象的语言，主要特征是“封装、继承和多态”。封装隐藏了实现细节，使得代码模块化；派生类可以继承父类的数据和方法，扩展了已经存在的模块，实现了代码重用；多态则是“一个接口，多种实现”，通过派生类重写父类的虚函数，实现了接口的重用。</li>
+<li>C和C++动态管理内存的方法不一样，C是使用malloc&#x2F;free，而C++除此之外还有new&#x2F;delete关键字。</li>
+<li>C++中有引用，C中不存在引用的概念</li>
+</ol>
+<h2 id="2、C-中指针和引用的区别"><a href="#2、C-中指针和引用的区别" class="headerlink" title="2、C++中指针和引用的区别"></a>2、C++中指针和引用的区别</h2><ol>
+<li>指针有自己的一块空间，而引用只是一个别名；</li>
+<li>使用 sizeof 看一个指针的大小为4字节（32位，如果要是64位的话指针为8字节），而引用则是被引用对象的大小；</li>
+<li>指针可以被初始化为 NULL，而引用必须被初始化且必须是一个已有对象的引用；</li>
+<li>作为参数传递时，指针需要被解引用才可以对对象进行操作，而直接对引用的修改都会改变引用所指向的对象；</li>
+<li>指针在使用中可以指向其他对象，但是引用只能是一个对象的引用，不能被改变；</li>
+<li>指针可以是多级，而引用没有分级；</li>
+<li>如果返回动态分配内存的对象或者内存，必须使用指针，引用可能引起内存泄漏。</li>
+</ol>
+<p><strong>引用占用内存空间吗？</strong> 对引用取地址，其实是取的引用所对应的内存空间的地址。这个现象让人觉得引用好像并非一个实体。但是引用是占用内存空间的，而且其占用的内存和指针一样，因为引用的内部实现就是通过指针来完成的。</p>
+        
+          <p class="article-more-link">
+            <a href="../../2024/09/03/notes/C++%20%E9%9D%A2%E7%BB%8F%E4%BB%A5%E5%8F%8A%E7%AD%94%E6%A1%88/#more">Read More</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../way2/archives/" rel="tag">archives</a></li></ul>
+
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-notes/江科大STM32学习笔记" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="../../2023/09/03/notes/%E6%B1%9F%E7%A7%91%E5%A4%A7STM32%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="article-date">
@@ -166,61 +230,11 @@
 
 
   
-    <article id="post-share/MacOS外接显卡折腾记录" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="../../2023/05/15/share/MacOS%E5%A4%96%E6%8E%A5%E6%98%BE%E5%8D%A1%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/" class="article-date">
-  <time class="dt-published" datetime="2023-05-15T00:00:00.000Z" itemprop="datePublished">2023-05-15</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="../../categories/share/">share</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="../../2023/05/15/share/MacOS%E5%A4%96%E6%8E%A5%E6%98%BE%E5%8D%A1%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/">MacOS外接显卡折腾记录</a>
-    </h1>
-  
-
-      </header>
-    
-    
-    <div class="e-content article-entry article-type-post" itemprop="articleBody">
-      
-        <p>偶然看见外接GPU这种玩法, 我的MacBook也有雷电三接口, 最近正好觉得写VsCode有些小小卡顿, 也不想大费周折换个新电脑, 只想继续使用这个MacBook (强行找需求:0 ), 所以想搞一个外接显卡来玩玩.</p>
-        
-          <p class="article-more-link">
-            <a href="../../2023/05/15/share/MacOS%E5%A4%96%E6%8E%A5%E6%98%BE%E5%8D%A1%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/#more">Read More</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../way2/archives/" rel="tag">archives</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../way2/share/" rel="tag">share</a></li></ul>
-
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
 
 
   <nav id="page-nav">
     
-    <a class="extend prev" rel="prev" href="../6/">&laquo; 上一页</a><a class="page-number" href="../../">1</a><span class="space">&hellip;</span><a class="page-number" href="../5/">5</a><a class="page-number" href="../6/">6</a><span class="page-number current">7</span><a class="page-number" href="../8/">8</a><a class="page-number" href="../9/">9</a><a class="page-number" href="../10/">10</a><a class="extend next" rel="next" href="../8/">下一页 &raquo;</a>
+    <a class="extend prev" rel="prev" href="../6/">&laquo; 上一页</a><a class="page-number" href="../../">1</a><span class="space">&hellip;</span><a class="page-number" href="../5/">5</a><a class="page-number" href="../6/">6</a><span class="page-number current">7</span><a class="page-number" href="../8/">8</a><a class="page-number" href="../9/">9</a><span class="space">&hellip;</span><a class="page-number" href="../11/">11</a><a class="extend next" rel="next" href="../8/">下一页 &raquo;</a>
   </nav>
 
 </section>
@@ -235,6 +249,10 @@
     <h3 class="widget-title">最新文章</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="../../2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/">Docker 的三个默认值，和一个被夸大的新能力</a>
+          </li>
         
           <li>
             <a href="../../2026/11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/">排行榜</a>
@@ -272,10 +290,6 @@
             <a href="../../2025/05/05/posts/%E4%B8%BA%E4%BD%95%E6%80%BB%E6%84%9F%E5%88%B0%E7%96%B2%E6%83%AB%E4%B8%8E%E9%80%83%E9%81%BF%EF%BC%9F%E6%8F%AD%E7%A4%BA%E8%83%BD%E9%87%8F%E7%B3%BB%E7%BB%9F%E5%B4%A9%E6%BA%83%E7%9A%84%E7%A7%91%E5%AD%A6%E6%A8%A1%E5%9E%8B/">为何总感到疲惫与逃避？揭示能量系统崩溃的科学模型</a>
           </li>
         
-          <li>
-            <a href="../../2025/05/05/posts/%E8%A7%A3%E9%94%81%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%B2%89%E6%B5%B8%E6%9C%BA%E5%88%B6%EF%BC%8C%E5%91%8A%E5%88%AB%E6%8B%96%E5%BB%B6%E5%86%85%E8%80%97/">解锁注意力沉浸机制，告别拖延内耗</a>
-          </li>
-        
       </ul>
     </div>
   </div>
@@ -285,7 +299,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">分类</h3>
     <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/posts/">posts</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/share/">share</a><span class="category-list-count">3</span></li></ul>
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/posts/">posts</a><span class="category-list-count">8</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="../../categories/share/">share</a><span class="category-list-count">3</span></li></ul>
     </div>
   </div>
 
@@ -295,7 +309,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">标签云</h3>
     <div class="widget tagcloud">
-      <a href="../../way2/travel/" style="font-size: 10px;">#travel</a> <a href="../../way2/Bun/" style="font-size: 10px;">Bun</a> <a href="../../way2/CLI/" style="font-size: 10px;">CLI</a> <a href="../../way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="../../way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="../../way2/archives/" style="font-size: 20px;">archives</a> <a href="../../way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="../../way2/diary/" style="font-size: 10px;">diary</a> <a href="../../way2/embed/" style="font-size: 10px;">embed</a> <a href="../../way2/linux/" style="font-size: 13.33px;">linux</a> <a href="../../way2/ml/" style="font-size: 10px;">ml</a> <a href="../../way2/note/" style="font-size: 10px;">note</a> <a href="../../way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="../../way2/project/" style="font-size: 10px;">project</a> <a href="../../way2/share/" style="font-size: 13.33px;">share</a> <a href="../../way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="../../way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="../../way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
+      <a href="../../way2/travel/" style="font-size: 10px;">#travel</a> <a href="../../way2/Bun/" style="font-size: 10px;">Bun</a> <a href="../../way2/CLI/" style="font-size: 10px;">CLI</a> <a href="../../way2/Docker/" style="font-size: 10px;">Docker</a> <a href="../../way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="../../way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="../../way2/archives/" style="font-size: 20px;">archives</a> <a href="../../way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="../../way2/diary/" style="font-size: 10px;">diary</a> <a href="../../way2/embed/" style="font-size: 10px;">embed</a> <a href="../../way2/linux/" style="font-size: 13.33px;">linux</a> <a href="../../way2/ml/" style="font-size: 10px;">ml</a> <a href="../../way2/note/" style="font-size: 10px;">note</a> <a href="../../way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="../../way2/project/" style="font-size: 10px;">project</a> <a href="../../way2/share/" style="font-size: 13.33px;">share</a> <a href="../../way2/%E5%AE%B9%E5%99%A8/" style="font-size: 10px;">容器</a> <a href="../../way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="../../way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="../../way2/%E8%BF%90%E7%BB%B4/" style="font-size: 10px;">运维</a> <a href="../../way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
     </div>
   </div>
 

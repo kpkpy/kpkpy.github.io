@@ -64,6 +64,58 @@
       <div id="content" class="outer">
         <section id="main">
   
+    <article id="post-posts/Docker的三个默认值" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/" class="article-date">
+  <time class="dt-published" datetime="2026-12-05T16:30:00.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="categories/posts/">posts</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/">Docker 的三个默认值，和一个被夸大的新能力</a>
+    </h1>
+  
+
+      </header>
+    
+    
+    <div class="e-content article-entry article-type-post" itemprop="articleBody">
+      
+        <p>一家公司的运维把业务系统迁到 Docker，旧服务器上 ufw 写得规规矩矩，该 deny 的都 deny 了。迁完之后容器跑起来，端口一发布，那套防火墙就不作数了。业务核心在公网上亮着，数据库被拖走。</p>
+<p>复盘的时候，错记在他一个人头上，说他忘了配 iptables。</p>
+<p>这类事故的记录通常停在个人疏忽，很少往下再追一步：为什么宿主机上那条 deny 规则会失效，为什么默认值会把门开在公网上，为什么这件事在 Docker 自己的文档里只占一段不起眼的 Note。下面把四个默认值摊开，一个一个说，再顺手核一下今年被反复提起的三个「新方向」。</p>
+        
+          <p class="article-more-link">
+            <a href="2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/#more">Read More</a>
+          </p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="way2/Docker/" rel="tag">Docker</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="way2/%E5%AE%B9%E5%99%A8/" rel="tag">容器</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="way2/%E8%BF%90%E7%BB%B4/" rel="tag">运维</a></li></ul>
+
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-notes/排行榜" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="2026/11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/" class="article-date">
@@ -166,61 +218,11 @@
 
 
   
-    <article id="post-notes/能被测量的一生" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="2026/11/15/notes/%E8%83%BD%E8%A2%AB%E6%B5%8B%E9%87%8F%E7%9A%84%E4%B8%80%E7%94%9F/" class="article-date">
-  <time class="dt-published" datetime="2026-11-15T00:00:00.000Z" itemprop="datePublished">2026-11-15</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="categories/notes/">notes</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="2026/11/15/notes/%E8%83%BD%E8%A2%AB%E6%B5%8B%E9%87%8F%E7%9A%84%E4%B8%80%E7%94%9F/">能被测量的一生</a>
-    </h1>
-  
-
-      </header>
-    
-    
-    <div class="e-content article-entry article-type-post article-indent" itemprop="articleBody">
-      
-        <h2 id="序-·-一间没有用处的房间"><a href="#序-·-一间没有用处的房间" class="headerlink" title="序 · 一间没有用处的房间"></a>序 · 一间没有用处的房间</h2><p>在《制造消费者》里，安东尼·加卢佐讲过一个细节。十九世纪的资产阶级判断一个人属于哪个阶层，不看他的收入，看他的房子。有独立厨房的比只有炉灶的高级，有餐厅的又高一档，能够再分出一间客厅的，几乎就站在了上层。一八八六年，阿尔伯特·巴博写过一段今天读起来相当冷酷的话，他说如今我们可以根据家里房间的数量来把人分类，住在连灶台都没有的单间里的是穷人，有做饭设施的大致是工人，有独立厨房的说明宽裕，再有餐厅就更高一级，若还有客厅，阶级地位便又上一层。</p>
-<p>这段话暴露了一种结构。阶层本来是一种看不见的关系，但它需要一个可以被外部核对的形式，才能在日常里起作用。房间的数量恰好提供了这个形式，它清清楚楚，可以数，可以比，可以在招待会上被来客当场评估。客厅在这个体系里是最后一块拼图，因为客厅没有实用功能，它唯一的用途就是被人看见。</p>
-<p>法国学者黎欧拉·奥斯兰德分析过巴黎一户人家的摆设，说餐厅里摆着巨大的文艺复兴式餐边柜，角落里还有一架钢琴，而隔壁小屋放的是铁架床和仿路易十五的床头柜，这些都是小资产阶级住所的标志。在真正的上层人家，饭厅里不该有钢琴，铁架床只有仆人才用。这段话的意思并不是说摆设有品味高低，而是说摆设是一种语法，懂的人一眼就能读出主人的位置。摆错的人并非不努力，他只是没有掌握那套语法的细节。</p>
-        
-          <p class="article-more-link">
-            <a href="2026/11/15/notes/%E8%83%BD%E8%A2%AB%E6%B5%8B%E9%87%8F%E7%9A%84%E4%B8%80%E7%94%9F/#more">Read More</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
 
 
   <nav id="page-nav">
     
-    <span class="page-number current">1</span><a class="page-number" href="page/2/">2</a><a class="page-number" href="page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="page/10/">10</a><a class="extend next" rel="next" href="page/2/">下一页 &raquo;</a>
+    <span class="page-number current">1</span><a class="page-number" href="page/2/">2</a><a class="page-number" href="page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="page/11/">11</a><a class="extend next" rel="next" href="page/2/">下一页 &raquo;</a>
   </nav>
 
 </section>
@@ -235,6 +237,10 @@
     <h3 class="widget-title">最新文章</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/">Docker 的三个默认值，和一个被夸大的新能力</a>
+          </li>
         
           <li>
             <a href="2026/11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/">排行榜</a>
@@ -272,10 +278,6 @@
             <a href="2025/05/05/posts/%E4%B8%BA%E4%BD%95%E6%80%BB%E6%84%9F%E5%88%B0%E7%96%B2%E6%83%AB%E4%B8%8E%E9%80%83%E9%81%BF%EF%BC%9F%E6%8F%AD%E7%A4%BA%E8%83%BD%E9%87%8F%E7%B3%BB%E7%BB%9F%E5%B4%A9%E6%BA%83%E7%9A%84%E7%A7%91%E5%AD%A6%E6%A8%A1%E5%9E%8B/">为何总感到疲惫与逃避？揭示能量系统崩溃的科学模型</a>
           </li>
         
-          <li>
-            <a href="2025/05/05/posts/%E8%A7%A3%E9%94%81%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%B2%89%E6%B5%B8%E6%9C%BA%E5%88%B6%EF%BC%8C%E5%91%8A%E5%88%AB%E6%8B%96%E5%BB%B6%E5%86%85%E8%80%97/">解锁注意力沉浸机制，告别拖延内耗</a>
-          </li>
-        
       </ul>
     </div>
   </div>
@@ -285,7 +287,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">分类</h3>
     <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="categories/posts/">posts</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="categories/share/">share</a><span class="category-list-count">3</span></li></ul>
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="categories/posts/">posts</a><span class="category-list-count">8</span></li><li class="category-list-item"><a class="category-list-link" href="categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="categories/share/">share</a><span class="category-list-count">3</span></li></ul>
     </div>
   </div>
 
@@ -295,7 +297,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">标签云</h3>
     <div class="widget tagcloud">
-      <a href="way2/travel/" style="font-size: 10px;">#travel</a> <a href="way2/Bun/" style="font-size: 10px;">Bun</a> <a href="way2/CLI/" style="font-size: 10px;">CLI</a> <a href="way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="way2/archives/" style="font-size: 20px;">archives</a> <a href="way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="way2/diary/" style="font-size: 10px;">diary</a> <a href="way2/embed/" style="font-size: 10px;">embed</a> <a href="way2/linux/" style="font-size: 13.33px;">linux</a> <a href="way2/ml/" style="font-size: 10px;">ml</a> <a href="way2/note/" style="font-size: 10px;">note</a> <a href="way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="way2/project/" style="font-size: 10px;">project</a> <a href="way2/share/" style="font-size: 13.33px;">share</a> <a href="way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
+      <a href="way2/travel/" style="font-size: 10px;">#travel</a> <a href="way2/Bun/" style="font-size: 10px;">Bun</a> <a href="way2/CLI/" style="font-size: 10px;">CLI</a> <a href="way2/Docker/" style="font-size: 10px;">Docker</a> <a href="way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="way2/archives/" style="font-size: 20px;">archives</a> <a href="way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="way2/diary/" style="font-size: 10px;">diary</a> <a href="way2/embed/" style="font-size: 10px;">embed</a> <a href="way2/linux/" style="font-size: 13.33px;">linux</a> <a href="way2/ml/" style="font-size: 10px;">ml</a> <a href="way2/note/" style="font-size: 10px;">note</a> <a href="way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="way2/project/" style="font-size: 10px;">project</a> <a href="way2/share/" style="font-size: 13.33px;">share</a> <a href="way2/%E5%AE%B9%E5%99%A8/" style="font-size: 10px;">容器</a> <a href="way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="way2/%E8%BF%90%E7%BB%B4/" style="font-size: 10px;">运维</a> <a href="way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
     </div>
   </div>
 

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Docker 的三个默认值，和一个被夸大的新能力 | Keyspire&#39;s Peakory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="description" content="一家公司的运维把业务系统迁到 Docker，旧服务器上 ufw 写得规规矩矩，该 deny 的都 deny 了。迁完之后容器跑起来，端口一发布，那套防火墙就不作数了。业务核心在公网上亮着，数据库被拖走。
+复盘的时候，错记在他一个人头上，说他忘了配 iptables。
+这类事故的记录通常停在个人疏忽，很少往下再追一步：为什么宿主机上那条 deny 规则会失效，为什么默认值会把门开在公网上，为什么这件事在 Docker 自己的文档里只占一段不起眼的 Note。下面把四个默认值摊开，一个一个说，再顺手核一下今年被反复提起的三个「新方向」。">
+  
+  
+  
+    <link rel="shortcut icon" href="../../../../../img/favicon.ico">
+  
+  <link rel="stylesheet" href="../../../../../css/style.css">
+  
+    <link rel="stylesheet" href="../../../../../fancybox/jquery.fancybox-1.3.4.css">
+  
+  <style>
+    .highlight .code { color: #2c3e50; }
+    .highlight .comment, .highlight .quote { color: #7f8c8d; font-style: italic; }
+    .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .type { color: #8e44ad; }
+    .highlight .string, .highlight .template-string, .highlight .regexp { color: #27ae60; }
+    .highlight .number, .highlight .built_in { color: #d35400; }
+    .highlight .title, .highlight .function { color: #2980b9; }
+    .highlight .variable, .highlight .params { color: #2c3e50; }
+    .highlight .class, .highlight .attr { color: #c0392b; }
+    .highlight .tag, .highlight .name { color: #c0392b; }
+    .highlight .regexp { color: #16a085; }
+    .highlight .symbol, .highlight .bullet, .highlight .link { color: #8e44ad; }
+    .highlight .meta { color: #7f8c8d; }
+    .highlight .addition { background: #e6ffed; color: #27ae60; }
+    .highlight .deletion { background: #ffeef0; color: #c0392b; }
+    .highlight .subst { color: #2c3e50; }
+    .highlight .property { color: #2980b9; }
+  </style>
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <div id="nav-outer">
+  <nav id="main-nav" class="outer">
+    <a id="main-nav-toggle" class="nav-icon"></a>
+    
+      <a class="main-nav-link" href="../../../../../index.html">Home</a>
+    
+      <a class="main-nav-link" href="../../../../../way2/archives">Archives</a>
+    
+      <a class="main-nav-link" href="../../../../../about">About</a>
+    
+    <div class="main-nav-space-between"></div>
+    
+  </nav>
+</div>
+<div id="header-title">
+  <h1 id="logo-wrap">
+    <a href="../../../../../index.html" id="logo">Keyspire&#39;s Peakory</a>
+  </h1>
+  
+</div>
+
+      <div id="content" class="outer">
+        <section id="main"><article id="post-posts/Docker的三个默认值" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="" class="article-date">
+  <time class="dt-published" datetime="2026-12-05T16:30:00.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="../../../../../categories/posts/">posts</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Docker 的三个默认值，和一个被夸大的新能力
+    </h1>
+  
+
+      </header>
+    
+    
+<div id="article-toc">
+    <h2 class="widget-title">目录</h2>
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%AF%E5%8F%A3%E5%8F%91%E5%87%BA%E5%8E%BB%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%98%B2%E7%81%AB%E5%A2%99%E8%BD%AE%E4%B8%8D%E4%B8%8A"><span class="toc-number">1.</span> <span class="toc-text">端口发出去之后，防火墙轮不上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Dockerfile-%E9%87%8C%E4%B8%89%E5%A4%84%E4%BE%BF%E5%AE%9C%E5%88%B0%E6%B2%A1%E4%BA%BA%E6%84%BF%E6%84%8F%E6%94%B9%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-number">2.</span> <span class="toc-text">Dockerfile 里三处便宜到没人愿意改的地方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8A%E5%B9%B4%E8%A2%AB%E5%8F%8D%E5%A4%8D%E6%8F%90%E8%B5%B7%E7%9A%84%E4%B8%89%E4%B8%AA%E6%96%B9%E5%90%91"><span class="toc-number">3.</span> <span class="toc-text">今年被反复提起的三个方向</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A5%E7%A8%8B%E5%B8%88%E5%AE%9E%E9%99%85%E5%9C%A8%E9%AA%82%E4%BB%80%E4%B9%88"><span class="toc-number">4.</span> <span class="toc-text">工程师实际在骂什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC%E4%B8%B2%E6%88%90%E7%9A%84%E8%B7%AF"><span class="toc-number">5.</span> <span class="toc-text">四个默认值串成的路</span></a></li></ol>
+</div>
+
+    <div class="e-content article-entry article-type-post" itemprop="articleBody">
+      
+        <p>一家公司的运维把业务系统迁到 Docker，旧服务器上 ufw 写得规规矩矩，该 deny 的都 deny 了。迁完之后容器跑起来，端口一发布，那套防火墙就不作数了。业务核心在公网上亮着，数据库被拖走。</p>
+<p>复盘的时候，错记在他一个人头上，说他忘了配 iptables。</p>
+<p>这类事故的记录通常停在个人疏忽，很少往下再追一步：为什么宿主机上那条 deny 规则会失效，为什么默认值会把门开在公网上，为什么这件事在 Docker 自己的文档里只占一段不起眼的 Note。下面把四个默认值摊开，一个一个说，再顺手核一下今年被反复提起的三个「新方向」。</p>
+<span id="more"></span>
+
+<h2 id="端口发出去之后，防火墙轮不上"><a href="#端口发出去之后，防火墙轮不上" class="headerlink" title="端口发出去之后，防火墙轮不上"></a>端口发出去之后，防火墙轮不上</h2><p>用 Docker 发布端口，写成 <code>8080:8080</code>，等于在公网上开一扇门，ufw 里那条 deny 根本轮不到执行。官方文档《Packet filtering and firewalls》写得直接：</p>
+<blockquote>
+<p>Docker and ufw use firewall rules in ways that make them incompatible with each other. When you publish a container’s ports using Docker, traffic to and from that container gets diverted before it goes through the ufw firewall settings. Docker routes container traffic in the <code>nat</code> table, which means that packets are diverted before it reaches the <code>INPUT</code> and <code>OUTPUT</code> chains that ufw uses. Packets are routed before the firewall rules can be applied, effectively ignoring your firewall configuration.</p>
+</blockquote>
+<p>译过来：Docker 和 ufw 使用防火墙规则的方式让二者互不兼容。用 Docker 发布容器端口时，进出该容器的流量在经由 ufw 之前就被改道。Docker 在 <code>nat</code> 表里转发容器流量，数据包还没到达 ufw 所用的 <code>INPUT</code> 与 <code>OUTPUT</code> 链就已经被引流，防火墙规则来不及生效，配置实际上被忽略。</p>
+<p>机制不复杂。ufw 管的是 <code>INPUT</code> 和 <code>OUTPUT</code> 两条链，端口映射走的是 <code>nat</code> 表里的 DNAT，包一进门在 <code>PREROUTING</code> 就被改了目的地，接着转到 <code>FORWARD</code> 去，从头到尾不进 <code>INPUT</code>。ufw 拦的是进本机的流量，而发到容器端口上的包，在它眼里根本不是给本机的。</p>
+<p>能插手的位置只有一个，<code>DOCKER-USER</code>。Docker 在 <code>filter</code> 表里建了这条链，位置排在它自己的规则前面。用户写的限制只有放在这里才会被先处理，写进 <code>INPUT</code> 的规则排在后面，等于没写。</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">iptables -I DOCKER-USER -i eth0 ! -s 192.168.3.0/24 -j DROP</span><br></pre></td></tr></table></figure>
+
+<p>这条的意思：<code>eth0</code> 上进来、源地址不属于内网网段的包，直接丢掉。它作用在转发路径上，对已经发布端口的容器同样有效。</p>
+<p>对策按改动量从小到大排。</p>
+<p>一，绑回环。<code>ports: - &quot;127.0.0.1:8080:8080&quot;</code>，只有本机能连，外网和局域网都进不来，适合前面有 nginx 或 caddy 的部署。</p>
+<p>二，把规则写进 <code>DOCKER-USER</code>，适合确实要对局域网开放的场景。</p>
+<p>三，改用 <code>host</code> 网络或者把反向代理下沉进容器。这一条反倒最省心，官方文档写明 Docker 只为 bridge 网络建防火墙规则，<code>ipvlan</code>、<code>macvlan</code>、<code>host</code> 三种网络它不插手，ufw 在这些场景下说什么就是什么。代价是容器跟宿主机共用网络栈，端口直接占宿主机的，冲突和权限边界得另算。</p>
+<p>边界得交代清楚：上面那条规则假设对外只有一块网卡、内网只有一个网段。多网卡、多网段、或者挂了 VPN 的机器，<code>-i</code> 和 <code>-s</code> 都要自己调。照抄不一定防得住，读完机制再动手。</p>
+<p>想确认自己这台机器是哪种情况，两条命令够了。<code>iptables -t nat -L DOCKER -n</code> 能看到 Docker 替谁做了 DNAT，出现在这张表里的端口就是对公网开着的。再从一台外网机器 <code>nc -zv 公网IP 8080</code> 试一下，能连上就说明 ufw 那条 deny 确实没拦住。前一条看规则，后一条看结果，两条对上，心里才有数。</p>
+<h2 id="Dockerfile-里三处便宜到没人愿意改的地方"><a href="#Dockerfile-里三处便宜到没人愿意改的地方" class="headerlink" title="Dockerfile 里三处便宜到没人愿意改的地方"></a>Dockerfile 里三处便宜到没人愿意改的地方</h2><p>第一处是层顺序。</p>
+<figure class="highlight dockerfile"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 反例：改一行代码，依赖全部重装</span></span><br><span class="line"><span class="keyword">FROM</span> python:<span class="number">3.13</span>-slim</span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /app</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> . .</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> pip install --no-cache-dir -r requirements.txt</span></span><br><span class="line"><span class="keyword">CMD</span><span class="language-bash"> [<span class="string">&quot;python&quot;</span>, <span class="string">&quot;app.py&quot;</span>]</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight dockerfile"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 正例：依赖层和代码层分开</span></span><br><span class="line"><span class="keyword">FROM</span> python:<span class="number">3.13</span>-slim</span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /app</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> requirements.txt .</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> pip install --no-cache-dir -r requirements.txt</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> . .</span></span><br><span class="line"><span class="keyword">CMD</span><span class="language-bash"> [<span class="string">&quot;python&quot;</span>, <span class="string">&quot;app.py&quot;</span>]</span></span><br></pre></td></tr></table></figure>
+
+<p>官方《Building best practices》的原话是，构建时 Docker 按顺序读每一条指令，每一条都先看能不能复用缓存。正例里 <code>requirements.txt</code> 没变，<code>pip install</code> 那层就一直命中；反例里 <code>COPY .</code> 一变，后面所有层的缓存跟着作废。</p>
+<p>差别有多大，取决于项目多大、依赖多重。写反了的那一类，每次提交都变成一次全量装依赖，CI 的时间和人一起烧掉，然后大家开始怀疑是构建机不行。</p>
+<p>还有一个隐形的坑在 <code>COPY . .</code> 这一步。它把整个构建上下文送到 daemon 那边，<code>.git</code>、<code>node_modules</code>、日志、虚拟环境一起来。镜像里多了不该有的东西是小事，上下文大到几百兆、每次提交重新算一遍哈希才是常事。<code>.dockerignore</code> 跟 <code>.gitignore</code> 几乎一样，写一次管很久。<code>pip install</code> 后面那个 <code>--no-cache-dir</code> 同理，装完不留缓存，层能瘦掉几十兆。</p>
+<p>第二处是 <code>USER</code>。</p>
+<figure class="highlight dockerfile"><table><tr><td class="code"><pre><span class="line"><span class="keyword">RUN</span><span class="language-bash"> useradd -r -u 1001 appuser</span></span><br><span class="line"><span class="keyword">USER</span> <span class="number">1001</span></span><br></pre></td></tr></table></figure>
+
+<p>不指定用户，容器里的主进程就是 root。攻击者拿到应用漏洞，等于直接在容器里拿到最高权限，接下来就看宿主机给了它多少可乘之机。两行的事，愿意写的人不多。</p>
+<p>真改起来有后续：挂载卷的属主、<code>COPY --chown</code>、某些精简镜像里没有 <code>useradd</code>，都要一样一样补。上 Kubernetes 还有一道，<code>runAsNonRoot</code> 这条策略会直接把以 root 启动的镜像拦下来，容器起不来，报错信息也不友好。外力代劳，算是把这道坎替人立起来了。</p>
+<p>第三处是 <code>HEALTHCHECK</code>。</p>
+<figure class="highlight dockerfile"><table><tr><td class="code"><pre><span class="line"><span class="keyword">HEALTHCHECK</span><span class="language-bash"> --interval=30s --<span class="built_in">timeout</span>=3s --retries=3 \</span></span><br><span class="line"><span class="language-bash">  CMD curl -fsS http://127.0.0.1:8000/healthz || <span class="built_in">exit</span> 1</span></span><br></pre></td></tr></table></figure>
+
+<p>官方 Dockerfile 参考里给的默认值是这样：<code>--interval</code> 30 秒，<code>--timeout</code> 30 秒，<code>--start-period</code> 0 秒，<code>--start-interval</code> 5 秒，<code>--retries</code> 3 次。注意 <code>--timeout</code> 的默认值是 30 秒，示例里常见的 3 秒是自选，两者差一个数量级。</p>
+<p>参数之外，更要紧的是 <code>/healthz</code> 里查什么。查进程还在不在，等于什么也没查，<code>docker ps</code> 显示 <code>Up</code> 本来就只代表进程活着。数据库连接断了、下游挂了、接口全返回 500，容器照样 <code>Up</code>，健康检查照样 <code>healthy</code>。这个端点得去摸真依赖，摸到了才叫健康。</p>
+<h2 id="今年被反复提起的三个方向"><a href="#今年被反复提起的三个方向" class="headerlink" title="今年被反复提起的三个方向"></a>今年被反复提起的三个方向</h2><p>第一个是 MCP 服务器容器化。Docker 官方站上有 MCP Toolkit 这个入口，把主流 MCP server 打成签名镜像分发，方向是明确的。</p>
+<p>第二个是 Docker Model Runner。官方《Model Runner》页面上写着，模型可以从 Docker Hub、任意符合 OCI 的 registry 或者 Hugging Face 拉取，用 OpenAI 与 Ollama 兼容的 API 对外提供服务，推理后端支持 llama.cpp、vLLM 和 Diffusers（后两个要 Linux 加 NVIDIA GPU），GGUF 文件可以打成 OCI Artifact 分发。跑在本机的模型服务于是能跟别的容器挂在同一份 compose 里，客户端那边不用改代码。这件事是真的，而且比流传的说法更具体。</p>
+<p>第三个是基础镜像用 digest 固定。官方《Building best practices》的原话是，把镜像固定到某个 digest，就能保证永远用到同一个镜像版本，哪怕发布者用新镜像覆盖了同一个 tag。示例给了 <code>FROM alpine:3.21@sha256:...</code> 这种写法。</p>
+<p>话没错，问题在时间：这条能力 Docker 好几年前就有，best practices 里也不是今年才写上去。把它算进「2026 年的新变化」，是今年这波讨论里最经不起核的一条。真正新的只有前两个。</p>
+<h2 id="工程师实际在骂什么"><a href="#工程师实际在骂什么" class="headerlink" title="工程师实际在骂什么"></a>工程师实际在骂什么</h2><p>为了写这一段，我抓了一条讲 Docker 迭代的技术解读下面的评论区，一共 103 条评论（含回复），取按热度排在前面的 26 条一级评论。这代表高赞区的注意力分布，不代表全体读者，别当成民意调查。其中 2 条是在讨论那个解读本身，与主题无关，去掉，剩下 24 条，合计 170 个赞。引文有节选和转述，用户名已经去掉。</p>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th align="right">条数</th>
+<th align="right">赞合计</th>
+<th>代表说法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>iptables／防火墙被绕过</td>
+<td align="right">2</td>
+<td align="right">78</td>
+<td>业务核心暴露在公网，数据库被脱库</td>
+</tr>
+<tr>
+<td>转投 podman</td>
+<td align="right">4</td>
+<td align="right">43</td>
+<td>开始迁移到 podman 了</td>
+</tr>
+<tr>
+<td>内容没新意</td>
+<td align="right">4</td>
+<td align="right">15</td>
+<td>讲的东西跟以前一样</td>
+</tr>
+<tr>
+<td>求教程、求工具</td>
+<td align="right">8</td>
+<td align="right">13</td>
+<td>有没有部署本地 AI 的具体教程</td>
+</tr>
+<tr>
+<td>宁愿用虚拟机</td>
+<td align="right">1</td>
+<td align="right">10</td>
+<td>为一门脚本语言套一层容器不值</td>
+</tr>
+<tr>
+<td>国内镜像源失效</td>
+<td align="right">4</td>
+<td align="right">9</td>
+<td>阿里加速都用不了了吧</td>
+</tr>
+<tr>
+<td>Docker 跑模型不算新</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td>就是打包了个开 OpenAI 接口的镜像</td>
+</tr>
+</tbody></table>
+<figure><img src=/images/docker2026_pains.png alt=评论区痛点分布><figcaption class=caption>图一　痛点分布，抽样 24 条一级评论，赞合计 170，2026-12-05 抓取；按赞数排序，代表高赞区，不是全体民意</figcaption></figure>
+
+<p>排第一的那一格是唯一带事故代价的。其余都是意见分歧，只有这一条，说的人是真的丢过东西。</p>
+<p>podman 那四条值得单独说一句。分歧的具体位置不在情怀上，在架构上：podman 没有常驻守护进程，默认 rootless，容器跟用户绑在一起；Docker 的守护进程模型和上面那套 <code>DOCKER-USER</code> 规则，都是架构带来的。四条加起来 43 个赞，比「内容没新意」那格多出快三倍。这些评论只能支持「有人迁过去了」，支持不了「podman 更好」，这里也不下这个结论。</p>
+<p>国内镜像源那四条，9 个赞，说的是阿里加速用不了、依然连不上镜像。这跟 Docker 变没变没关系，却是评论区里唯一一个所有人都躲不开的问题。</p>
+<h2 id="四个默认值串成的路"><a href="#四个默认值串成的路" class="headerlink" title="四个默认值串成的路"></a>四个默认值串成的路</h2><p>这次脱库不是某一个错误造成的，是四个默认值串起来的：端口默认发布到所有网卡，防火墙默认管不到转发流量，<code>DOCKER-USER</code> 默认是空链，健康检查默认只看进程死活。四个都是合理的设计，单独看每一个都有它的道理，凑在一起就是一条从公网直达数据库的路。</p>
+<p>出事之后追责，追到的是那个运维的记性。值得追的其实是这条链本身。</p>
+<p>今天就能改的有三条：发布端口绑回环，或者把规则写进 <code>DOCKER-USER</code>；<code>HEALTHCHECK</code> 的端点去查一次真依赖，别只返回 200；基础镜像开始用 digest 固定。最后这条不是新能力，做的人也确实不多。</p>
+<p>Docker 这几年没怎么变。端口映射、镜像分层、守护进程这一套磨了很多年，已经磨得很滑，危险的地方从「会不会用」挪到了「默认值替人决定了什么」。真正新的东西，一个是模型往容器里搬，一个是 MCP 的分发方式，都跟 AI 有关，都还算早期。而会让人掉库的那条 Note，还躺在文档里，等着下一次有人忘了配 iptables。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../../../../way2/Docker/" rel="tag">Docker</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../../../../way2/%E5%AE%B9%E5%99%A8/" rel="tag">容器</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../../../../way2/%E8%BF%90%E7%BB%B4/" rel="tag">运维</a></li></ul>
+
+      
+      <span id="2026/12/05/posts/Docker的三个默认值/" class="post-meta-item" style="margin-left: 10px;">
+        <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> 次阅读
+      </span>
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="../../../../11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">
+        
+          排行榜
+        
+      </div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+      </div>
+      <footer id="footer">
+  
+    <aside id="sidebar" class="outer">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="">Docker 的三个默认值，和一个被夸大的新能力</a>
+          </li>
+        
+          <li>
+            <a href="../../../../11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/">排行榜</a>
+          </li>
+        
+          <li>
+            <a href="../../../../11/18/posts/%E6%8A%8A%E5%88%A9%E7%8E%87%E7%BF%BB%E8%AF%91%E6%88%90%E9%92%B1/">把利率翻译成钱</a>
+          </li>
+        
+          <li>
+            <a href="../../../../11/15/notes/%E8%83%BD%E8%A2%AB%E6%B5%8B%E9%87%8F%E7%9A%84%E4%B8%80%E7%94%9F/">能被测量的一生</a>
+          </li>
+        
+          <li>
+            <a href="../../../../11/12/posts/%E4%B8%89%E9%87%8C%E6%B2%B3%E7%9A%84%E9%93%B6%E6%9D%8F/">三里河的银杏</a>
+          </li>
+        
+          <li>
+            <a href="../../../../04/01/notes/claude-code-cli-source-analysis/">Claude Code CLI 源码深度分析 - 架构设计与实现原理</a>
+          </li>
+        
+          <li>
+            <a href="../../../../03/14/notes/device-sync-implementation.md/">随身播放器同步功能的设计与实现</a>
+          </li>
+        
+          <li>
+            <a href="../../../../03/02/share/%E6%B5%B7%E8%88%AA888%E5%A5%97%E5%8D%A1%E7%9B%AE%E7%9A%84%E5%9C%B0%E5%90%88%E9%9B%86/">海航888套卡目的地合集</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2025/07/27/posts/%E5%AE%B6%E5%BA%AD%E8%BD%AF%E8%B7%AF%E7%94%B1%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88-%E7%88%B1%E5%BF%AB+openwrt/">家庭软路由部署方案-爱快+openwrt</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2025/05/05/posts/%E4%B8%BA%E4%BD%95%E6%80%BB%E6%84%9F%E5%88%B0%E7%96%B2%E6%83%AB%E4%B8%8E%E9%80%83%E9%81%BF%EF%BC%9F%E6%8F%AD%E7%A4%BA%E8%83%BD%E9%87%8F%E7%B3%BB%E7%BB%9F%E5%B4%A9%E6%BA%83%E7%9A%84%E7%A7%91%E5%AD%A6%E6%A8%A1%E5%9E%8B/">为何总感到疲惫与逃避？揭示能量系统崩溃的科学模型</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/posts/">posts</a><span class="category-list-count">8</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/share/">share</a><span class="category-list-count">3</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="../../../../../way2/travel/" style="font-size: 10px;">#travel</a> <a href="../../../../../way2/Bun/" style="font-size: 10px;">Bun</a> <a href="../../../../../way2/CLI/" style="font-size: 10px;">CLI</a> <a href="../../../../../way2/Docker/" style="font-size: 10px;">Docker</a> <a href="../../../../../way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="../../../../../way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="../../../../../way2/archives/" style="font-size: 20px;">archives</a> <a href="../../../../../way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="../../../../../way2/diary/" style="font-size: 10px;">diary</a> <a href="../../../../../way2/embed/" style="font-size: 10px;">embed</a> <a href="../../../../../way2/linux/" style="font-size: 13.33px;">linux</a> <a href="../../../../../way2/ml/" style="font-size: 10px;">ml</a> <a href="../../../../../way2/note/" style="font-size: 10px;">note</a> <a href="../../../../../way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="../../../../../way2/project/" style="font-size: 10px;">project</a> <a href="../../../../../way2/share/" style="font-size: 13.33px;">share</a> <a href="../../../../../way2/%E5%AE%B9%E5%99%A8/" style="font-size: 10px;">容器</a> <a href="../../../../../way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="../../../../../way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="../../../../../way2/%E8%BF%90%E7%BB%B4/" style="font-size: 10px;">运维</a> <a href="../../../../../way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
+    </div>
+  </div>
+
+  
+</aside>
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+        <div id="footer-info" class="inner" style="border-top:1px solid \#e0e0e0;padding-top:1.5rem;margin-top:2rem;color:#666">© 2025 <a href="https://github.com/kpkpy" target="_blank">kpkpy</a><br>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a><br></div>
+      
+      <span id="busuanzi_container_site_pv">本站总访问量：<span id="busuanzi_value_site_pv"></span> 次</span><br>
+      <span id="busuanzi_container_site_uv">本站访客数：<span id="busuanzi_value_site_uv"></span> 人</span>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="../../../../../index.html" class="mobile-nav-link">Home</a>
+  
+    <a href="../../../../../way2/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="../../../../../about" class="mobile-nav-link">About</a>
+  
+</nav>
+    
+
+<script src="../../../../../js/clipboard.min.js"></script>
+<script src="../../../../../js/jquery-1.4.3.min.js"></script>
+
+<script src="../../../../../fancybox/jquery.fancybox-1.3.4.pack.js"></script>
+
+
+<script src="../../../../../js/script.js"></script>
+
+
+
+<!-- Busuanzi Analytics -->
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+  // 不蒜子拿不到数据时（无 Referer 或接口超时），把空的计数块藏掉，别留"次阅读"后面一片空白
+  setTimeout(function () {
+    document.querySelectorAll('[id^=busuanzi_container_]').forEach(function (el) {
+      var v = el.querySelector('[id^=busuanzi_value_]');
+      if (v && !v.textContent.trim()) el.style.display = 'none';
+    });
+    var pv = document.getElementById('busuanzi_value_page_pv');
+    if (pv && !pv.textContent.trim()) {
+      var box = pv.closest('.post-meta-item');
+      if (box) box.style.display = 'none';
+    }
+  }, 3000);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+      hljs.highlightElement(block);
+    });
+  });
+</script>
+
+
+
+
+<script>
+  MathJax = {
+    options: {
+      enableMenu: false
+    },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    }
+  };
+</script>
+<!-- <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]},
+    CommonHTML: {
+      linebreaks: false
+    }
+  });
+  </script> -->
+<script type="text/javascript" id="MathJax-script" async
+  src="../../../../../mathjax/tex-chtml.js">
+</script>
+<!-- <script type="text/javascript"
+   src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS_CHTML">
+</script> -->
+
+
+
+  </div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(r){r.imageLazyLoadSetting.processImages=t;var e=r.imageLazyLoadSetting.isSPA,n=r.imageLazyLoadSetting.preloadRatio||1,c=a();function a(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(){e&&(c=a());for(var t,o=0;o<c.length;o++)0<=(t=(t=c[o]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(r.innerHeight*n||document.documentElement.clientHeight*n)&&function(){var t,e,n,a,i=c[o];e=function(){c=c.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(n=new Image,a=t.getAttribute("data-original"),n.onload=function(){t.src=a,t.removeAttribute("data-original"),e&&e()},t.src!==a&&(n.src=a))}()}function i(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",i),r.addEventListener("resize",i),r.addEventListener("orientationchange",i)}(this);</script></body>
+</html>
