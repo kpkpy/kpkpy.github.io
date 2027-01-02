@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>把爆款复刻拆成一条流水线：Popost 试用 | Keyspire&#39;s Peakory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="description" content="手机上刷到一条 39 秒的小红书视频，标题是《40万星REA后又一开源王炸！社媒界REA来了》。视频里说，丢一条链接进去，就能做出同款视频。这种话我听过太多遍了，多数是营销话术。但这次它给了 GitHub 地址，我就去看了一眼。">
+  
+  
+  
+    <link rel="shortcut icon" href="../../../../../img/favicon.ico">
+  
+  <link rel="stylesheet" href="../../../../../css/style.css">
+  
+    <link rel="stylesheet" href="../../../../../fancybox/jquery.fancybox-1.3.4.css">
+  
+  <style>
+    .highlight .code { color: #2c3e50; }
+    .highlight .comment, .highlight .quote { color: #7f8c8d; font-style: italic; }
+    .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .type { color: #8e44ad; }
+    .highlight .string, .highlight .template-string, .highlight .regexp { color: #27ae60; }
+    .highlight .number, .highlight .built_in { color: #d35400; }
+    .highlight .title, .highlight .function { color: #2980b9; }
+    .highlight .variable, .highlight .params { color: #2c3e50; }
+    .highlight .class, .highlight .attr { color: #c0392b; }
+    .highlight .tag, .highlight .name { color: #c0392b; }
+    .highlight .regexp { color: #16a085; }
+    .highlight .symbol, .highlight .bullet, .highlight .link { color: #8e44ad; }
+    .highlight .meta { color: #7f8c8d; }
+    .highlight .addition { background: #e6ffed; color: #27ae60; }
+    .highlight .deletion { background: #ffeef0; color: #c0392b; }
+    .highlight .subst { color: #2c3e50; }
+    .highlight .property { color: #2980b9; }
+  </style>
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <div id="nav-outer">
+  <nav id="main-nav" class="outer">
+    <a id="main-nav-toggle" class="nav-icon"></a>
+    
+      <a class="main-nav-link" href="../../../../../index.html">Home</a>
+    
+      <a class="main-nav-link" href="../../../../../way2/archives">Archives</a>
+    
+      <a class="main-nav-link" href="../../../../../about">About</a>
+    
+    <div class="main-nav-space-between"></div>
+    
+  </nav>
+</div>
+<div id="header-title">
+  <h1 id="logo-wrap">
+    <a href="../../../../../index.html" id="logo">Keyspire&#39;s Peakory</a>
+  </h1>
+  
+</div>
+
+      <div id="content" class="outer">
+        <section id="main"><article id="post-share/Popost把爆款复刻拆成流水线" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="" class="article-date">
+  <time class="dt-published" datetime="2027-01-02T12:30:00.000Z" itemprop="datePublished">2027-01-02</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="../../../../../categories/share/">share</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      把爆款复刻拆成一条流水线：Popost 试用
+    </h1>
+  
+
+      </header>
+    
+    
+<div id="article-toc">
+    <h2 class="widget-title">目录</h2>
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%AF%B9%E6%95%B0%E5%AD%97"><span class="toc-number">1.</span> <span class="toc-text">先对数字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%86%E9%A2%91%E5%9C%A8%E8%BF%99%E9%87%8C%E6%98%AF%E5%B7%A5%E7%A8%8B%E6%96%87%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">视频在这里是工程文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E5%9C%A8%E6%B2%99%E7%AE%B1%E9%87%8C%E8%B7%91%E4%BA%86%E4%B8%80%E9%81%8D"><span class="toc-number">3.</span> <span class="toc-text">我在沙箱里跑了一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%97%A8%E6%A7%9B%E6%8C%AA%E5%88%B0%E4%BA%86%E5%93%AA%E9%87%8C"><span class="toc-number">4.</span> <span class="toc-text">门槛挪到了哪里</span></a></li></ol>
+</div>
+
+    <div class="e-content article-entry article-type-post article-indent" itemprop="articleBody">
+      
+        <p>手机上刷到一条 39 秒的小红书视频，标题是《40万星REA后又一开源王炸！社媒界REA来了》。视频里说，丢一条链接进去，就能做出同款视频。这种话我听过太多遍了，多数是营销话术。但这次它给了 GitHub 地址，我就去看了一眼。</p>
+<span id="more"></span>
+
+<h2 id="先对数字"><a href="#先对数字" class="headerlink" title="先对数字"></a>先对数字</h2><p>仓库是 PopostAI&#x2F;popost，TypeScript 写的，2026 年 11 月 19 日创建，最后一次推送在 12 月 31 日。14502 个 star，984 个 fork。视频里说的 1.4 万星，对得上。license 一栏 GitHub 标的是 NOASSERTION，点进去是 Apache 2.0 加一份附加条款：自己用、给公司内部用、拿来给客户干活都免费；做成对外提供的托管服务或者拿去卖，要另外拿商业授权。用它做出来的东西归使用者自己，这条写在第四节。</p>
+<p>支持的平台，视频说 10 家，README 列出来的比这还多：Instagram、TikTok、YouTube、X、Threads、LinkedIn、Reddit、Lemon8、小红书、抖音、微信、微博、B站、快手。README 一句话自述：Remake viral videos and image posts with AI agents。另有两百多个模板，支持二十多种 agent，Codex、Claude Code 都在安装器的识别列表里，Hermes 也在。</p>
+<p>安装是 <code>npm install -g popost &amp;&amp; popost install</code>。视频部分要求 Node ^20.19 或 ≥22.12，外加 FFmpeg 和 Chrome。这些 README 都写了，和视频说的能对上。</p>
+<p>到这里我决定装一个试试。</p>
+<h2 id="视频在这里是工程文件"><a href="#视频在这里是工程文件" class="headerlink" title="视频在这里是工程文件"></a>视频在这里是工程文件</h2><p>先说它怎么工作。</p>
+<p>流程分四步。第一步，链接解析，把一条爆款视频的地址喂进去。第二步，参考拆解，agent 把视频切开：分镜、字幕、每一镜的节奏、配乐，都拆成结构化的数据。第三步，模板填充，两百多个模板里选一个，把拆出来的结构填进去。第四步，渲染，浏览器画帧，ffmpeg 合成。</p>
+<p>产物是一份可编辑的 HTML，README 里叫 Post to Code，也能导出成剪映或 CapCut 的工程文件。视频在这里是当工程文件交出来的：打开它，改字幕，换素材，调顺序，再重新渲染。AI 生成只是初稿，后面的活儿还是人的。</p>
+<p>它把「复刻一条爆款」拆成了流水线：拆解是机器的，填充是模板的，渲染是浏览器的，剩下人只管看和改。</p>
+<h2 id="我在沙箱里跑了一遍"><a href="#我在沙箱里跑了一遍" class="headerlink" title="我在沙箱里跑了一遍"></a>我在沙箱里跑了一遍</h2><p>1 月 2 日，容器里，npm 走的 npmmirror，13 秒装完，版本 4.6.37。</p>
+<p>先跑体检命令 <code>popost video doctor</code>。它提示缺 Chrome。我把环境变量 <code>POPOST_CHROME</code> 指到容器里现成的 chromium，再跑一次，<code>ok: true</code>。没装它指定的浏览器也能用，这点宽容。</p>
+<p>接下来是没有账号能跑多少。我试了 <code>popost link quote</code>，返回 <code>NO_API_KEY</code>——链接解析要走它的服务端，没账号过不去。但 <code>popost video draft</code> 可以。我拿一条参考视频，加 <code>--footage video</code> 参数，15.8 秒之后产出一份 <code>video.json</code>：整条视频切成 9 段，每段的帧数分别是 57、116、117、161、159、131、141、212、76，素材用的是原视频和原声。</p>
+<p>也就是说，不连账号，拆解这一步是本地跑的，拆得很细。连账号的命令是 <code>popost auth login --no-wait</code>，我没继续。README 里有一句原话说清了边界：Popost itself is free to use. Your local agent and model services have their own accounts and fees. 免费的是工具本身，模型和账号各算各的钱。</p>
+<p>这次实测的结论是：本地能做的是把一条视频拆开看结构，生成完整同款需要账号，我没有验证生成那一段的质量。</p>
+<h2 id="门槛挪到了哪里"><a href="#门槛挪到了哪里" class="headerlink" title="门槛挪到了哪里"></a>门槛挪到了哪里</h2><p>回到开头那条 39 秒的视频。它说「丢一条链接就能做出同款」，对了一半。</p>
+<p>复刻一条爆款的门槛，过去是「会不会拍、会不会剪」。Popost 把这两样都接管了：拍不需要了，模板在那里；剪也不需要了，工程文件自动生成。剩下的是第三样——能不能看出那条爆款为什么爆。镜头怎么切的，字幕在哪个节拍上出现，音乐在哪里起，这些拆解结果摆在你面前，但判断哪部分是爆的原因、哪些只是噪音，还是人的事。工具把活儿递到你手上，眼光它给不了。</p>
+<p>还有另一面。这条流水线的输入是别人的爆款，那它同时也是把别人的视频洗成自己的最省力路径：解析、拆解、填充、渲染，一条命令下来，原视频的结构和素材就进了你的工程文件。我实测的那次，素材一栏写的就是原视频和原声。这算不算搬运，平台各有说法，工具本身不管。README 没提原创那边的授权问题，它没答，我也答不了。</p>
+<p>写完这篇，容器里那份 <code>video.json</code> 还在。9 段，帧数最长的一段 212 帧。我还没改过它里面的任何一帧。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../../../../way2/AI/" rel="tag">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../../../../way2/%E5%B7%A5%E5%85%B7/" rel="tag">工具</a></li></ul>
+
+      
+      <span id="2027/01/02/share/Popost把爆款复刻拆成流水线/" class="post-meta-item" style="margin-left: 10px;">
+        <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> 次阅读
+      </span>
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="../../../../../2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">
+        
+          Docker 的三个默认值，和一个被夸大的新能力
+        
+      </div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+      </div>
+      <footer id="footer">
+  
+    <aside id="sidebar" class="outer">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="">把爆款复刻拆成一条流水线：Popost 试用</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/12/05/posts/Docker%E7%9A%84%E4%B8%89%E4%B8%AA%E9%BB%98%E8%AE%A4%E5%80%BC/">Docker 的三个默认值，和一个被夸大的新能力</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/11/18/notes/%E6%8E%92%E8%A1%8C%E6%A6%9C/">排行榜</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/11/18/posts/%E6%8A%8A%E5%88%A9%E7%8E%87%E7%BF%BB%E8%AF%91%E6%88%90%E9%92%B1/">把利率翻译成钱</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/11/15/notes/%E8%83%BD%E8%A2%AB%E6%B5%8B%E9%87%8F%E7%9A%84%E4%B8%80%E7%94%9F/">能被测量的一生</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/11/12/posts/%E4%B8%89%E9%87%8C%E6%B2%B3%E7%9A%84%E9%93%B6%E6%9D%8F/">三里河的银杏</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/04/01/notes/claude-code-cli-source-analysis/">Claude Code CLI 源码深度分析 - 架构设计与实现原理</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/03/14/notes/device-sync-implementation.md/">随身播放器同步功能的设计与实现</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2026/03/02/share/%E6%B5%B7%E8%88%AA888%E5%A5%97%E5%8D%A1%E7%9B%AE%E7%9A%84%E5%9C%B0%E5%90%88%E9%9B%86/">海航888套卡目的地合集</a>
+          </li>
+        
+          <li>
+            <a href="../../../../../2025/07/27/posts/%E5%AE%B6%E5%BA%AD%E8%BD%AF%E8%B7%AF%E7%94%B1%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88-%E7%88%B1%E5%BF%AB+openwrt/">家庭软路由部署方案-爱快+openwrt</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/notes/">notes</a><span class="category-list-count">18</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/posts/">posts</a><span class="category-list-count">8</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/projs/">projs</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="../../../../../categories/share/">share</a><span class="category-list-count">4</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="../../../../../way2/travel/" style="font-size: 10px;">#travel</a> <a href="../../../../../way2/AI/" style="font-size: 10px;">AI</a> <a href="../../../../../way2/Bun/" style="font-size: 10px;">Bun</a> <a href="../../../../../way2/CLI/" style="font-size: 10px;">CLI</a> <a href="../../../../../way2/Docker/" style="font-size: 10px;">Docker</a> <a href="../../../../../way2/TypeScript/" style="font-size: 10px;">TypeScript</a> <a href="../../../../../way2/algorithm/" style="font-size: 10px;">algorithm</a> <a href="../../../../../way2/archives/" style="font-size: 20px;">archives</a> <a href="../../../../../way2/cpp/" style="font-size: 16.67px;">cpp</a> <a href="../../../../../way2/diary/" style="font-size: 10px;">diary</a> <a href="../../../../../way2/embed/" style="font-size: 10px;">embed</a> <a href="../../../../../way2/linux/" style="font-size: 13.33px;">linux</a> <a href="../../../../../way2/ml/" style="font-size: 10px;">ml</a> <a href="../../../../../way2/note/" style="font-size: 10px;">note</a> <a href="../../../../../way2/productivity/" style="font-size: 13.33px;">productivity</a> <a href="../../../../../way2/project/" style="font-size: 10px;">project</a> <a href="../../../../../way2/share/" style="font-size: 13.33px;">share</a> <a href="../../../../../way2/%E5%AE%B9%E5%99%A8/" style="font-size: 10px;">容器</a> <a href="../../../../../way2/%E5%B7%A5%E5%85%B7/" style="font-size: 10px;">工具</a> <a href="../../../../../way2/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" style="font-size: 10px;">源码分析</a> <a href="../../../../../way2/%E7%A4%BE%E4%BC%9A%E5%AD%A6/" style="font-size: 10px;">社会学</a> <a href="../../../../../way2/%E8%BF%90%E7%BB%B4/" style="font-size: 10px;">运维</a> <a href="../../../../../way2/%E9%87%91%E8%9E%8D/" style="font-size: 10px;">金融</a>
+    </div>
+  </div>
+
+  
+</aside>
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+        <div id="footer-info" class="inner" style="border-top:1px solid \#e0e0e0;padding-top:1.5rem;margin-top:2rem;color:#666">© 2025 <a href="https://github.com/kpkpy" target="_blank">kpkpy</a><br>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a><br></div>
+      
+      <span id="busuanzi_container_site_pv">本站总访问量：<span id="busuanzi_value_site_pv"></span> 次</span><br>
+      <span id="busuanzi_container_site_uv">本站访客数：<span id="busuanzi_value_site_uv"></span> 人</span>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="../../../../../index.html" class="mobile-nav-link">Home</a>
+  
+    <a href="../../../../../way2/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="../../../../../about" class="mobile-nav-link">About</a>
+  
+</nav>
+    
+
+<script src="../../../../../js/clipboard.min.js"></script>
+<script src="../../../../../js/jquery-1.4.3.min.js"></script>
+
+<script src="../../../../../fancybox/jquery.fancybox-1.3.4.pack.js"></script>
+
+
+<script src="../../../../../js/script.js"></script>
+
+
+
+<!-- Busuanzi Analytics -->
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+  // 不蒜子拿不到数据时（无 Referer 或接口超时），把空的计数块藏掉，别留"次阅读"后面一片空白
+  setTimeout(function () {
+    document.querySelectorAll('[id^=busuanzi_container_]').forEach(function (el) {
+      var v = el.querySelector('[id^=busuanzi_value_]');
+      if (v && !v.textContent.trim()) el.style.display = 'none';
+    });
+    var pv = document.getElementById('busuanzi_value_page_pv');
+    if (pv && !pv.textContent.trim()) {
+      var box = pv.closest('.post-meta-item');
+      if (box) box.style.display = 'none';
+    }
+  }, 3000);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+      hljs.highlightElement(block);
+    });
+  });
+</script>
+
+
+
+
+<script>
+  MathJax = {
+    options: {
+      enableMenu: false
+    },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    }
+  };
+</script>
+<!-- <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]},
+    CommonHTML: {
+      linebreaks: false
+    }
+  });
+  </script> -->
+<script type="text/javascript" id="MathJax-script" async
+  src="../../../../../mathjax/tex-chtml.js">
+</script>
+<!-- <script type="text/javascript"
+   src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS_CHTML">
+</script> -->
+
+
+
+  </div>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(r){r.imageLazyLoadSetting.processImages=t;var e=r.imageLazyLoadSetting.isSPA,n=r.imageLazyLoadSetting.preloadRatio||1,c=a();function a(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(){e&&(c=a());for(var t,o=0;o<c.length;o++)0<=(t=(t=c[o]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(r.innerHeight*n||document.documentElement.clientHeight*n)&&function(){var t,e,n,a,i=c[o];e=function(){c=c.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(n=new Image,a=t.getAttribute("data-original"),n.onload=function(){t.src=a,t.removeAttribute("data-original"),e&&e()},t.src!==a&&(n.src=a))}()}function i(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",i),r.addEventListener("resize",i),r.addEventListener("orientationchange",i)}(this);</script></body>
+</html>
