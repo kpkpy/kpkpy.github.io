@@ -97,6 +97,10 @@
         <p>手机上刷到一条 39 秒的小红书视频，标题是《40万星REA后又一开源王炸！社媒界REA来了》。视频里说，丢一条链接进去，就能做出同款视频。这种话我听过太多遍了，多数是营销话术。但这次它给了 GitHub 地址，我就去看了一眼。</p>
 <span id="more"></span>
 
+<p>视频不长，39 秒，把它那段口播抄下来（机器转写，改了几个同音错字）：</p>
+<blockquote>
+<p>逆向圈彻底变天了。40 多万星的 REA 刚爆火，社媒界的 REA 也开源了。记住它叫 popost，专做爆款复刻，GitHub 狂揽 1.4 万星，是专为 AI Agent 做的社媒神器，连视频和图文都能直接复刻，10 家全球社媒 X、INS、油管、小红书、抖音、微信全打通了。丢一条链接就能做出同款，更绝的是做完还能再改，底层全都是代码，发指令直接跑。一行命令装好，今年最猛的社媒视频图文神器还开源、全免费。国内外做社媒，快试试。</p>
+</blockquote>
 <h2 id="先对数字"><a href="#先对数字" class="headerlink" title="先对数字"></a>先对数字</h2><p>仓库是 PopostAI&#x2F;popost，TypeScript 写的，2026 年 11 月 19 日创建，最后一次推送在 12 月 31 日。14502 个 star，984 个 fork。视频里说的 1.4 万星，对得上。license 一栏 GitHub 标的是 NOASSERTION，点进去是 Apache 2.0 加一份附加条款：自己用、给公司内部用、拿来给客户干活都免费；做成对外提供的托管服务或者拿去卖，要另外拿商业授权。用它做出来的东西归使用者自己，这条写在第四节。</p>
 <p>支持的平台，视频说 10 家，README 列出来的比这还多：Instagram、TikTok、YouTube、X、Threads、LinkedIn、Reddit、Lemon8、小红书、抖音、微信、微博、B站、快手。README 一句话自述：Remake viral videos and image posts with AI agents。另有两百多个模板，支持二十多种 agent，Codex、Claude Code 都在安装器的识别列表里，Hermes 也在。</p>
 <p>安装是 <code>npm install -g popost &amp;&amp; popost install</code>。视频部分要求 Node ^20.19 或 ≥22.12，外加 FFmpeg 和 Chrome。这些 README 都写了，和视频说的能对上。</p>
